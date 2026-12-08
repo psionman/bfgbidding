@@ -1,5 +1,4 @@
-list:
-    just --list
+package_name := `basename $(pwd)`
+script := "uv run src/" + package_name + "/main.py"
 
-test arg1="":
-    uv run -m pytest {{arg1}}
+import? '/home/jeff/.config/just/dev-packages.just'

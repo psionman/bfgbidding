@@ -1,5 +1,10 @@
 # History
 
+
+## Version 0.1.10 - 1 December 2026
+1. use bridgeobjects Role enum
+2. Align with bridgeobjects 0.1.39
+
 ## Version 0.1.9 - 02 October 2026
 1. Fix responder later bid with weak hand
 
@@ -118,8 +123,4 @@
 ## 0.0.0 - 1 Feb 2023
 
 1. Initial load
-
-
-
-
 

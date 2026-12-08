@@ -2,7 +2,7 @@
 Player class
 """
 
-from bridgeobjects import Board, Hand
+from bridgeobjects import Board, Hand, Role
 
 from bfgbidding.acol_bidding import AcolBid
 from bfgbidding.bidding import Bid
@@ -23,7 +23,8 @@ class Player:
         self.board = board
         self.hand = hand
         self.index = index
-        self.role = -1
+        self.board.bid_history: list[str] = []
+        self.role: Role = None
 
     def __repr__(self) -> str:
         """Return a string representation of player."""
@@ -35,7 +36,6 @@ class Player:
         self.board.active_bid_history = get_active_bid_history(
             self.board.bid_history
         )
-
         bid = AcolBid(self.hand, self.board, self.role).bid
 
         if update_bid_history:

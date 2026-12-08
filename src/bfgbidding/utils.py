@@ -1,6 +1,6 @@
 """Utility functions for bidding."""
 
-from bridgeobjects import ROLES
+from bridgeobjects import Role
 
 from .bidding import Bid, Pass
 
@@ -11,10 +11,10 @@ def get_role(bid_history: list[str]) -> int:
     """Return the role_id based on the length of the bid_history."""
     active_bid_history = get_active_bid_history(bid_history)
     if len(active_bid_history) % NUMBER_OF_PLAYERS == 0:
-        return ROLES["Opener"]
+        return Role.Opener
 
     if len(active_bid_history) % NUMBER_OF_PLAYERS == 2:
-        return ROLES["Responder"]
+        return Role.Responder
 
     all_passes = True
     for index, bid in enumerate(active_bid_history[1::2]):
@@ -23,15 +23,15 @@ def get_role(bid_history: list[str]) -> int:
             break
 
     if all_passes:  # Must be overcaller
-        return ROLES["Overcaller"]
+        return Role.Overcaller
 
     # Get number of calls after first overcall
     overcall_index = (index * 2) + 2
     remaining_calls = len(active_bid_history) - overcall_index + 1
 
     if remaining_calls % NUMBER_OF_PLAYERS == 0:
-        return ROLES["Overcaller"]
-    return ROLES["Advancer"]
+        return Role.Overcaller
+    return Role.Advancer
 
 
 def get_active_bid_history(bid_history) -> list[str]:

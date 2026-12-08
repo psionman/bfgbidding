@@ -788,7 +788,10 @@ class Hand(Hand):
     ) -> int:
         """Return the lowest possible bid in suit."""
         last_bid = self._get_last_bid()
-        level = self._get_Level_of_last_bid(last_bid)
+        # TODO: This is a hack to handle the case where there is no last bid
+        if last_bid == Call(""):
+            level = 1
+        level = self._get_level_of_last_bid(last_bid)
         level += raise_level
         if (
             not last_bid.is_nt
@@ -801,7 +804,7 @@ class Hand(Hand):
         level = min(level, 7)
         return Bid(self._call_name(level, suit.name), comment)
 
-    def _get_Level_of_last_bid(self, last_bid: Bid) -> int:
+    def _get_level_of_last_bid(self, last_bid: Bid) -> int:
         """Return the level of the last bid."""
         return 1 if last_bid is None else last_bid.level
 
